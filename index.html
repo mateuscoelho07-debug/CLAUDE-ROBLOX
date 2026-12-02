@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crie Jogos no Roblox com Claude | Guia prático para iniciantes</title>
+<meta name="description" content="Guia prático para iniciantes: aprenda a criar um jogo no Roblox usando o Claude, com NPCs que conversam, missões criadas por IA e scripts prontos.">
+<meta property="og:title" content="Crie Jogos no Roblox com Claude">
+<meta property="og:description" content="Do zero até o jogo publicado, com a IA como parceira de criação. O único limite é a sua criatividade.">
+<meta property="og:image" content="capa.png">
+<meta name="robots" content="index,follow">
+
+<!-- PIXEL DA META (opcional): se quiser rastrear nesta página, cole aqui o código base do seu Pixel. -->
+
+<style>
+:root{--navy:#0f1630;--ink:#1d2340;--muted:#5b6179;--orange:#ff7a1a;--orange-d:#e5670a;--teal:#12b5a6;--yellow:#ffd23f;--soft:#f3f5fb;--line:#e1e5f0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Helvetica Neue",Arial,system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:17px;background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;color:var(--navy);margin:0 0 .5em}
+h2{font-size:clamp(26px,5vw,38px);letter-spacing:-.01em}
+h3{font-size:20px}
+p{margin:0 0 1em}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:19px;padding:18px 34px;border-radius:14px;text-decoration:none;box-shadow:0 8px 24px rgba(255,122,26,.35);transition:transform .15s,background .15s;text-align:center}
+.btn:hover{background:var(--orange-d);transform:translateY(-2px)}
+.tag{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:30px}
+section{padding:72px 0}
+.alt{background:var(--soft)}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#0f1630 0%,#1b2a66 58%,#12b5a6 150%);color:#fff;padding:56px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(34px,6vw,58px);letter-spacing:-.02em;margin:18px 0 18px}
+.hero h1 span{color:var(--orange)}
+.hero .sub{font-size:clamp(18px,2.4vw,22px);color:#dfe6ff;max-width:560px}
+.hero ul{list-style:none;padding:0;margin:0 0 28px}
+.hero li{padding:5px 0 5px 32px;position:relative;color:#fff}
+.hero li:before{content:"✓";position:absolute;left:0;color:var(--yellow);font-weight:900}
+.hero .note{font-size:14px;color:#b9c4f0;margin-top:14px}
+.cover{justify-self:center;max-width:340px;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(3deg)}
+
+/* CARDS */
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.alt .card{border-color:transparent;box-shadow:0 2px 12px rgba(15,22,48,.06)}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.center{text-align:center}
+.lead{font-size:20px;color:var(--muted);max-width:720px}
+.center .lead,.lead.center{margin-left:auto;margin-right:auto;text-align:center}
+
+/* CAPITULOS */
+.parts{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+.part{background:#fff;border-radius:16px;padding:24px;border-left:6px solid var(--orange);box-shadow:0 2px 12px rgba(15,22,48,.06)}
+.part:nth-child(2){border-color:var(--teal)}
+.part:nth-child(3){border-color:#5a6ee0}
+.part:nth-child(4){border-color:var(--yellow)}
+.part h3{margin-bottom:10px}
+.part ul{margin:0;padding-left:20px;color:var(--muted);font-size:16px}
+.part li{margin-bottom:4px}
+
+/* PREVIAS */
+.prev{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prev figure{margin:0}
+.prev img{border-radius:10px;box-shadow:0 10px 30px rgba(15,22,48,.18);border:1px solid var(--line)}
+.prev figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+
+/* PARA QUEM */
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.yn .box{border-radius:16px;padding:26px}
+.yes{background:#e9f8f6;border:1px solid #bfeae5}
+.no{background:#fff3e6;border:1px solid #ffd9b3}
+.box h3{margin-bottom:12px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin-bottom:8px}
+
+/* OFERTA */
+.offer{background:linear-gradient(160deg,#0f1630 0%,#1b2a66 70%);color:#fff;border-radius:24px;padding:48px 28px;text-align:center}
+.offer h2{color:#fff}
+.offer .inc{list-style:none;padding:0;margin:20px auto 26px;max-width:460px;text-align:left}
+.offer .inc li{padding:6px 0 6px 32px;position:relative}
+.offer .inc li:before{content:"✓";position:absolute;left:0;color:var(--yellow);font-weight:900}
+.price{font-size:clamp(44px,9vw,68px);font-weight:900;color:var(--yellow);line-height:1;margin:8px 0 22px}
+.price small{display:block;font-size:15px;font-weight:600;color:#b9c4f0;margin-bottom:6px}
+.pay{font-size:14px;color:#b9c4f0;margin-top:14px}
+
+/* GARANTIA */
+.guar{display:flex;gap:22px;align-items:center;background:#fff;border:2px dashed var(--teal);border-radius:20px;padding:28px}
+.guar .seal{flex:0 0 84px;height:84px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.05;font-size:15px}
+.guar .seal b{display:block;font-size:30px}
+
+/* FAQ */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+details summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none;position:relative;padding-right:28px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";position:absolute;right:0;top:-2px;font-size:26px;color:var(--orange)}
+details[open] summary:after{content:"–"}
+details p{margin:12px 0 0;color:var(--muted)}
+
+/* RODAPE */
+footer{background:var(--navy);color:#b9c4f0;padding:40px 0 110px;font-size:14px}
+footer p{margin:0 0 10px;max-width:760px}
+
+/* BARRA FIXA MOBILE */
+.sticky{display:none}
+
+@media (max-width:820px){
+  section{padding:52px 0}
+  .hero .wrap{grid-template-columns:1fr}
+  .cover{max-width:240px;order:-1;transform:rotate(2deg)}
+  .g3,.g2,.parts,.yn{grid-template-columns:1fr}
+  .prev{grid-template-columns:repeat(2,1fr)}
+  .guar{flex-direction:column;text-align:center}
+  .btn{display:block}
+  .sticky{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;z-index:50;box-shadow:0 -6px 20px rgba(15,22,48,.12)}
+  .sticky .btn{padding:14px;font-size:17px;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOPO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Guia prático para iniciantes</span>
+      <h1>Crie seu jogo no Roblox <span>com a ajuda do Claude</span></h1>
+      <p class="sub">Do zero até o jogo publicado, com a IA como parceira de criação e como parte do próprio jogo. O único limite é a sua criatividade.</p>
+      <ul>
+        <li>Moedas, menus e salvamento de progresso</li>
+        <li>NPCs que conversam com IA</li>
+        <li>Missões e desafios criados pelo Claude</li>
+        <li>Scripts prontos para adaptar ao seu jogo</li>
+      </ul>
+      <a class="btn cta" href="#oferta">Quero o guia →</a>
+      <p class="note">Ebook em PDF · Acesso imediato após a compra</p>
+    </div>
+    <img class="cover" src="capa.png" alt="Capa do ebook Crie Jogos no Roblox com Claude" width="340" height="481">
+  </div>
+</header>
+
+<!-- ============ IDEIA ============ -->
+<section>
+  <div class="wrap center">
+    <h2>Você tem uma ideia de jogo. O que falta é saber por onde começar.</h2>
+    <p class="lead">Muita gente quer criar no Roblox, mas trava no código, nos erros ou na hora de transformar a ideia em algo que funciona. Este guia mostra o caminho, um passo de cada vez, usando o Claude como seu parceiro.</p>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIAIS ============ -->
+<section class="alt">
+  <div class="wrap">
+    <h2 class="center">Por que este guia é diferente</h2>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card"><div class="ic">🎮</div><h3>Sem tema fixo</h3><p>Você não copia um jogo pronto. Aprende peças que servem para corrida, terror, simulador, aventura ou qualquer ideia sua.</p></div>
+      <div class="card"><div class="ic">🤖</div><h3>O Claude de dois jeitos</h3><p>Como ajudante para escrever e corrigir código, e dentro do jogo, em NPCs que conversam e missões criadas na hora.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Feito com cuidado</h3><p>Mostra como guardar a chave com segurança, limitar abuso e controlar o custo da IA, o que muitos tutoriais deixam de fora.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTEUDO ============ -->
+<section>
+  <div class="wrap">
+    <h2 class="center">O que você vai encontrar dentro</h2>
+    <p class="lead center">15 capítulos, em linguagem simples, cada um com exercício para você aplicar ao seu jogo.</p>
+    <div class="parts" style="margin-top:34px">
+      <div class="part"><h3>Preparação</h3><ul><li>Como o Roblox funciona (Studio, Lua, servidor e cliente)</li><li>Como pedir código ao Claude</li><li>Da ideia ao plano de construção</li></ul></div>
+      <div class="part"><h3>Construindo o jogo</h3><ul><li>Mapa e personagem</li><li>Moedas, itens e desbloqueios</li><li>Salvar o progresso</li><li>Menus e interface</li><li>Testar e corrigir erros com o Claude</li></ul></div>
+      <div class="part"><h3>Claude dentro do jogo</h3><ul><li>Chave de API com segurança</li><li>Um NPC que conversa</li><li>Conteúdo criado pelo Claude</li><li>Proteções: abuso, custo e segurança</li></ul></div>
+      <div class="part"><h3>Publicar e crescer</h3><ul><li>Como publicar seu jogo</li><li>Formas de monetizar, com os pés no chão</li><li>Mapa de ideias: 20 sementes de jogo</li><li>15 prompts prontos e glossário</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREVIAS ============ -->
+<section class="alt">
+  <div class="wrap">
+    <h2 class="center">Dê uma olhada por dentro</h2>
+    <p class="lead center">Explicações claras, código completo e dicas em cada página.</p>
+    <div class="prev" style="margin-top:34px">
+      <figure><img src="previa-11.jpg" alt="Página do capítulo Da ideia ao plano" loading="lazy"><figcaption>Da ideia ao plano</figcaption></figure>
+      <figure><img src="previa-15.jpg" alt="Página do capítulo Moedas, itens e desbloqueios" loading="lazy"><figcaption>Moedas e itens</figcaption></figure>
+      <figure><img src="previa-29.jpg" alt="Página do capítulo Um NPC que conversa" loading="lazy"><figcaption>NPC que conversa</figcaption></figure>
+      <figure><img src="previa-46.jpg" alt="Página do capítulo Mapa de ideias" loading="lazy"><figcaption>20 sementes de jogo</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARA QUEM ============ -->
+<section>
+  <div class="wrap">
+    <h2 class="center">Para quem é este guia</h2>
+    <div class="yn" style="margin-top:34px">
+      <div class="box yes">
+        <h3>É para você se…</h3>
+        <ul>
+          <li>quer criar um jogo no Roblox e está começando</li>
+          <li>já joga Roblox e quer passar para o lado de quem cria</li>
+          <li>quer aprender a usar IA dentro de um jogo</li>
+          <li>prefere explicações simples, passo a passo</li>
+        </ul>
+      </div>
+      <div class="box no">
+        <h3>Não é para você se…</h3>
+        <ul>
+          <li>procura garantia de ganhos. O guia ensina uma habilidade e não promete resultado financeiro</li>
+          <li>quer um jogo pronto, sem fazer nada</li>
+          <li>não quer testar e ajustar o que criar</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFERTA ============ -->
+<section class="alt" id="oferta">
+  <div class="wrap">
+    <div class="offer">
+      <span class="tag">Acesso imediato</span>
+      <h2 style="margin-top:16px">Crie Jogos no Roblox com Claude</h2>
+      <ul class="inc">
+        <li>Ebook completo em PDF (51 páginas)</li>
+        <li>15 capítulos com exercícios</li>
+        <li>Scripts prontos para adaptar</li>
+        <li>20 sementes de jogo</li>
+        <li>15 prompts prontos para usar com o Claude</li>
+      </ul>
+      <div class="price"><small>Pagamento único</small><span class="preco">R$ 00,00</span></div>
+      <a class="btn cta" href="#">Quero o guia agora →</a>
+      <p class="pay">Pagamento seguro pela Kiwify · Pix, cartão ou boleto</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GARANTIA ============ -->
+<section>
+  <div class="wrap">
+    <div class="guar">
+      <div class="seal"><span><b>7</b>dias</span></div>
+      <div>
+        <h3>Garantia de 7 dias</h3>
+        <p style="margin:0;color:var(--muted)">Se, em até 7 dias após a compra, você achar que o guia não é para você, é só pedir o reembolso pela Kiwify. Sem complicação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="alt">
+  <div class="wrap" style="max-width:780px">
+    <h2 class="center">Perguntas frequentes</h2>
+    <div style="margin-top:30px">
+      <details><summary>Preciso saber programar?</summary><p>Não. O guia explica o básico de Lua, a linguagem do Roblox, e ensina a pedir ajuda ao Claude para escrever e corrigir os códigos.</p></details>
+      <details><summary>Preciso pagar pelo Claude?</summary><p>Para o Claude ajudar você a criar, basta usar o Claude normalmente. Para colocar a IA dentro do jogo (NPCs, missões), a Anthropic cobra pelo uso da API. O guia ensina a controlar esse custo. Os valores dependem do uso e podem mudar, então confira no site da Anthropic.</p></details>
+      <details><summary>Funciona para qualquer tipo de jogo?</summary><p>Sim. As peças ensinadas (moedas, salvamento, menus, NPCs, missões) servem para corrida, terror, simulador, aventura e muito mais. Você aplica ao jogo que imaginar.</p></details>
+      <details><summary>Em que formato recebo o guia?</summary><p>É um ebook em PDF, que você pode ler no celular, no tablet ou no computador. O acesso é imediato depois da confirmação do pagamento.</p></details>
+      <details><summary>O guia garante que meu jogo vai ter jogadores ou gerar dinheiro?</summary><p>Não. O guia ensina como criar e publicar. O sucesso de um jogo depende da ideia, do esforço e de muitos outros fatores, e ninguém pode prometer resultado.</p></details>
+      <details><summary>Isso é oficial do Roblox ou da Anthropic?</summary><p>Não. É um material independente, sem ligação com a Roblox Corporation nem com a Anthropic. Roblox e Claude são marcas de seus respectivos donos.</p></details>
+      <details><summary>Os códigos podem mudar com o tempo?</summary><p>Sim. O Roblox e a Anthropic atualizam seus sistemas. O guia indica onde conferir a documentação oficial e, se houver uma nova versão do material, ela será enviada aos compradores.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section>
+  <div class="wrap center">
+    <h2>O próximo jogo do Roblox pode ser o seu.</h2>
+    <p class="lead">Comece hoje, com uma ideia pequena e o Claude ao seu lado.</p>
+    <a class="btn cta" href="#">Quero o guia →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Crie Jogos no Roblox com Claude</b></p>
+    <p>Material independente. Não é afiliado, aprovado ou patrocinado pela Roblox Corporation nem pela Anthropic. Roblox e Claude são marcas de seus respectivos donos.</p>
+    <p>Este guia tem caráter educacional e não garante resultados financeiros ou de audiência. Os resultados dependem de cada pessoa e de cada jogo.</p>
+    <p>Suporte: <a class="mail" href="mailto:SEU-EMAIL@EXEMPLO.COM">SEU-EMAIL@EXEMPLO.COM</a></p>
+    <p>© <span id="ano"></span> · Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn cta" href="#">Quero o guia →</a></div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO: troque apenas estes três valores.
+   ============================================================ */
+var CONFIG = {
+  checkoutUrl: "COLE-AQUI-O-LINK-DE-CHECKOUT-DA-KIWIFY",
+  preco: "R$ 00,00",
+  email: "SEU-EMAIL@EXEMPLO.COM"
+};
+
+(function () {
+  var temLink = CONFIG.checkoutUrl.indexOf("http") === 0;
+  document.querySelectorAll("a.cta").forEach(function (a) {
+    if (a.getAttribute("href") === "#oferta") return; /* botão do topo rola até a oferta */
+    a.href = temLink ? CONFIG.checkoutUrl : "#oferta";
+  });
+  document.querySelectorAll(".preco").forEach(function (e) { e.textContent = CONFIG.preco; });
+  document.querySelectorAll("a.mail").forEach(function (e) {
+    e.href = "mailto:" + CONFIG.email; e.textContent = CONFIG.email;
+  });
+  document.getElementById("ano").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
