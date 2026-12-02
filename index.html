@@ -9,54 +9,124 @@
 <meta property="og:description" content="Do zero até o jogo publicado, com a IA como parceira de criação. O único limite é a sua criatividade.">
 <meta property="og:image" content="capa.png">
 <meta name="robots" content="index,follow">
+<script>document.documentElement.className+=" js";</script>
 
 <!-- PIXEL DA META (opcional): se quiser rastrear nesta página, cole aqui o código base do seu Pixel. -->
 
 <style>
-:root{--navy:#0f1630;--ink:#1d2340;--muted:#5b6179;--orange:#ff7a1a;--orange-d:#e5670a;--teal:#12b5a6;--yellow:#ffd23f;--soft:#f3f5fb;--line:#e1e5f0}
+:root{--navy:#0f1630;--navy2:#1b2a66;--ink:#1d2340;--muted:#5b6179;--orange:#ff7a1a;--orange-d:#e5670a;--teal:#12b5a6;--yellow:#ffd23f;--violet:#7c8cff;--soft:#f3f5fb;--line:#e1e5f0}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"Helvetica Neue",Arial,system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:17px;background:#fff;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;font-family:"Helvetica Neue",Arial,system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:17px;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px;position:relative}
 h1,h2,h3{line-height:1.15;color:var(--navy);margin:0 0 .5em}
-h2{font-size:clamp(26px,5vw,38px);letter-spacing:-.01em}
+h2{font-size:clamp(27px,5vw,40px);letter-spacing:-.015em}
 h3{font-size:20px}
 p{margin:0 0 1em}
-.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:19px;padding:18px 34px;border-radius:14px;text-decoration:none;box-shadow:0 8px 24px rgba(255,122,26,.35);transition:transform .15s,background .15s;text-align:center}
-.btn:hover{background:var(--orange-d);transform:translateY(-2px)}
-.tag{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:30px}
-section{padding:72px 0}
+section{padding:76px 0;position:relative}
 .alt{background:var(--soft)}
-
-/* HERO */
-.hero{background:linear-gradient(160deg,#0f1630 0%,#1b2a66 58%,#12b5a6 150%);color:#fff;padding:56px 0 72px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.hero h1{color:#fff;font-size:clamp(34px,6vw,58px);letter-spacing:-.02em;margin:18px 0 18px}
-.hero h1 span{color:var(--orange)}
-.hero .sub{font-size:clamp(18px,2.4vw,22px);color:#dfe6ff;max-width:560px}
-.hero ul{list-style:none;padding:0;margin:0 0 28px}
-.hero li{padding:5px 0 5px 32px;position:relative;color:#fff}
-.hero li:before{content:"✓";position:absolute;left:0;color:var(--yellow);font-weight:900}
-.hero .note{font-size:14px;color:#b9c4f0;margin-top:14px}
-.cover{justify-self:center;max-width:340px;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(3deg)}
-
-/* CARDS */
-.grid{display:grid;gap:20px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
-.alt .card{border-color:transparent;box-shadow:0 2px 12px rgba(15,22,48,.06)}
-.card .ic{width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
-.card p{margin:0;color:var(--muted);font-size:16px}
 .center{text-align:center}
 .lead{font-size:20px;color:var(--muted);max-width:720px}
 .center .lead,.lead.center{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{display:inline-block;color:var(--orange);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.hl{background:linear-gradient(transparent 62%,rgba(255,210,63,.65) 62%);padding:0 4px}
 
-/* CAPITULOS */
-.parts{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
-.part{background:#fff;border-radius:16px;padding:24px;border-left:6px solid var(--orange);box-shadow:0 2px 12px rgba(15,22,48,.06)}
+/* ---------- BOTAO ---------- */
+.btn{position:relative;display:inline-block;overflow:hidden;background:linear-gradient(135deg,#ff8a2b,#ff6a00);color:#fff;font-weight:800;font-size:19px;padding:18px 36px;border-radius:16px;text-decoration:none;text-align:center;box-shadow:0 10px 28px rgba(255,122,26,.45);transition:transform .2s,box-shadow .2s;animation:pulse 2.4s infinite}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 34px rgba(255,122,26,.55)}
+.btn:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes pulse{0%{box-shadow:0 10px 28px rgba(255,122,26,.45),0 0 0 0 rgba(255,122,26,.55)}70%{box-shadow:0 10px 28px rgba(255,122,26,.45),0 0 0 18px rgba(255,122,26,0)}100%{box-shadow:0 10px 28px rgba(255,122,26,.45),0 0 0 0 rgba(255,122,26,0)}}
+@keyframes shine{0%{left:-70%}55%,100%{left:130%}}
+
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(120deg,#0f1630,#1b2a66,#0e6f7c,#1b2a66,#0f1630);background-size:300% 300%;animation:bg 16s ease infinite;color:#fff;padding:60px 0 84px;overflow:hidden}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;z-index:2}
+.tag{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:30px}
+.hero h1{color:#fff;font-size:clamp(35px,6.2vw,60px);letter-spacing:-.02em;margin:18px 0}
+.hero h1 span{background:linear-gradient(90deg,#ff7a1a,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(18px,2.4vw,22px);color:#dfe6ff;max-width:560px}
+.hero ul{list-style:none;padding:0;margin:0 0 30px}
+.hero li{padding:5px 0 5px 34px;position:relative}
+.hero li:before{content:"✓";position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:900;font-size:13px;display:grid;place-items:center}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.badges span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(4px);padding:6px 14px;border-radius:30px;font-size:14px;color:#e6ebff}
+.cover-wrap{justify-self:center;position:relative;max-width:350px;animation:bob 6s ease-in-out infinite}
+.cover{border-radius:10px;box-shadow:0 34px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);transform:rotate(3deg);transition:transform .4s}
+.cover-wrap:hover .cover{transform:rotate(0) scale(1.03)}
+.cover-wrap:before{content:"";position:absolute;inset:-40px;background:radial-gradient(circle,rgba(255,122,26,.35),transparent 65%);z-index:-1;animation:glow 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+/* cubos flutuantes */
+.cube{position:absolute;border-radius:22%;opacity:.9;z-index:1;animation:float 9s ease-in-out infinite}
+.cube.a{width:64px;height:64px;background:var(--orange);left:1.5%;top:62%;animation-duration:8s;opacity:.7}
+.cube.b{width:40px;height:40px;background:var(--teal);left:46%;top:8%;animation-duration:11s;animation-delay:-3s}
+.cube.c{width:84px;height:84px;background:var(--violet);right:4%;top:60%;animation-duration:10s;animation-delay:-5s;opacity:.55}
+.cube.d{width:34px;height:34px;background:var(--yellow);left:56%;bottom:10%;animation-duration:7s;animation-delay:-2s}
+.cube.e{width:52px;height:52px;background:var(--orange);right:30%;top:6%;animation-duration:12s;animation-delay:-7s;opacity:.5}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-34px) rotate(38deg)}}
+
+/* ---------- TICKER ---------- */
+.tickwrap{overflow:hidden;margin-top:-22px;padding:14px 0 8px;position:relative;z-index:3}
+.ticker{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:800;font-size:17px;letter-spacing:.02em;transform:rotate(-1deg) scaleX(1.02);box-shadow:0 8px 20px rgba(255,122,26,.25)}
+.ticker .track{display:inline-block;animation:tick 38s linear infinite}
+.ticker span{display:inline-block;margin:0 22px}
+.ticker i{font-style:normal;color:var(--navy)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- NUMEROS ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
+.stat{text-align:center;background:#fff;border-radius:18px;padding:26px 10px;box-shadow:0 6px 24px rgba(15,22,48,.08);transition:transform .25s}
+.stat:hover{transform:translateY(-6px)}
+.stat b{display:block;font-size:clamp(34px,6vw,52px);line-height:1;background:linear-gradient(135deg,var(--orange),#ff3d77);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:15px}
+
+/* ---------- CARDS ---------- */
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.alt .card{border-color:transparent;box-shadow:0 2px 12px rgba(15,22,48,.06)}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(15,22,48,.14);border-color:var(--orange)}
+.card .ic{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));display:grid;place-items:center;font-size:27px;margin-bottom:14px;transition:transform .3s}
+.card:hover .ic{transform:rotate(-8deg) scale(1.1)}
+.card p{margin:0;color:var(--muted);font-size:16px}
+
+/* ---------- PASSOS ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px;counter-reset:s}
+.step{position:relative;background:#fff;border-radius:18px;padding:30px 20px 22px;box-shadow:0 4px 18px rgba(15,22,48,.07);text-align:center;counter-increment:s;transition:transform .25s}
+.step:hover{transform:translateY(-6px)}
+.step:before{content:counter(s);position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#ff3d77);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(255,61,119,.35)}
+.step .e{font-size:34px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.step h3{font-size:18px;margin-bottom:6px}
+
+/* ---------- DEMO CHAT ---------- */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.phone{background:#121a36;border-radius:26px;padding:14px;box-shadow:0 30px 60px rgba(15,22,48,.35);max-width:400px;width:100%;justify-self:center}
+.phone .bar{display:flex;align-items:center;gap:10px;padding:8px 10px 14px;color:#fff;font-weight:700}
+.phone .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--yellow));display:grid;place-items:center;font-size:20px}
+.phone .bar small{display:block;color:#8fa0d8;font-weight:500;font-size:12px}
+.chat{background:#0b1128;border-radius:18px;padding:16px;min-height:300px;display:flex;flex-direction:column;gap:10px}
+.msg{display:none;max-width:84%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4}
+.msg.show{display:block;animation:pop .45s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+.msg.me{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.msg.npc{align-self:flex-start;background:#243063;color:#eef1ff;border-bottom-left-radius:4px}
+.typing{align-self:flex-start;background:#243063;border-radius:16px;padding:12px 16px;display:none;gap:5px}
+.typing.on{display:flex}
+.typing i{width:8px;height:8px;border-radius:50%;background:#8fa0d8;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+.demo .note{font-size:14px;color:var(--muted)}
+.demo ul{padding-left:20px;color:var(--muted)}
+.demo li{margin-bottom:6px}
+
+/* ---------- CONTEUDO ---------- */
+.parts{display:grid;gap:18px;grid-template-columns:repeat(2,1fr);margin-top:34px}
+.part{background:#fff;border-radius:18px;padding:26px;border-left:6px solid var(--orange);box-shadow:0 3px 14px rgba(15,22,48,.07);transition:transform .25s,box-shadow .25s}
+.part:hover{transform:translateX(6px);box-shadow:0 12px 30px rgba(15,22,48,.13)}
 .part:nth-child(2){border-color:var(--teal)}
 .part:nth-child(3){border-color:#5a6ee0}
 .part:nth-child(4){border-color:var(--yellow)}
@@ -64,61 +134,97 @@ section{padding:72px 0}
 .part ul{margin:0;padding-left:20px;color:var(--muted);font-size:16px}
 .part li{margin-bottom:4px}
 
-/* PREVIAS */
-.prev{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.prev figure{margin:0}
-.prev img{border-radius:10px;box-shadow:0 10px 30px rgba(15,22,48,.18);border:1px solid var(--line)}
-.prev figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+/* ---------- PREVIAS ---------- */
+.prev{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.prev figure{margin:0;transition:transform .3s}
+.prev figure:nth-child(odd){transform:rotate(-1.5deg)}
+.prev figure:nth-child(even){transform:rotate(1.5deg)}
+.prev figure:hover{transform:rotate(0) translateY(-10px) scale(1.04);z-index:2}
+.prev img{border-radius:10px;box-shadow:0 12px 32px rgba(15,22,48,.2);border:1px solid var(--line)}
+.prev figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:10px}
 
-/* PARA QUEM */
-.yn{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.yn .box{border-radius:16px;padding:26px}
+/* ---------- IDEIAS ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+.chip{background:#fff;border:2px solid var(--line);border-radius:40px;padding:9px 18px;font-weight:700;font-size:15px;color:var(--navy);transition:all .2s;cursor:default}
+.chip:hover{transform:translateY(-4px) rotate(-2deg);color:#fff;border-color:transparent}
+.chip:nth-child(4n+1):hover{background:var(--orange)}
+.chip:nth-child(4n+2):hover{background:var(--teal)}
+.chip:nth-child(4n+3):hover{background:#5a6ee0}
+.chip:nth-child(4n):hover{background:#ff3d77}
+
+/* ---------- PARA QUEM ---------- */
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+.yn .box{border-radius:18px;padding:28px}
 .yes{background:#e9f8f6;border:1px solid #bfeae5}
 .no{background:#fff3e6;border:1px solid #ffd9b3}
 .box h3{margin-bottom:12px}
 .box ul{margin:0;padding-left:20px}
 .box li{margin-bottom:8px}
 
-/* OFERTA */
-.offer{background:linear-gradient(160deg,#0f1630 0%,#1b2a66 70%);color:#fff;border-radius:24px;padding:48px 28px;text-align:center}
+/* ---------- OFERTA ---------- */
+.glow{padding:4px;border-radius:28px;background:linear-gradient(120deg,var(--orange),#ff3d77,var(--violet),var(--teal),var(--yellow),var(--orange));background-size:300% 300%;animation:bg 6s linear infinite;box-shadow:0 30px 70px rgba(255,122,26,.25)}
+.offer{background:linear-gradient(160deg,#0f1630 0%,#1b2a66 80%);color:#fff;border-radius:25px;padding:52px 28px;text-align:center}
 .offer h2{color:#fff}
-.offer .inc{list-style:none;padding:0;margin:20px auto 26px;max-width:460px;text-align:left}
-.offer .inc li{padding:6px 0 6px 32px;position:relative}
-.offer .inc li:before{content:"✓";position:absolute;left:0;color:var(--yellow);font-weight:900}
-.price{font-size:clamp(44px,9vw,68px);font-weight:900;color:var(--yellow);line-height:1;margin:8px 0 22px}
-.price small{display:block;font-size:15px;font-weight:600;color:#b9c4f0;margin-bottom:6px}
-.pay{font-size:14px;color:#b9c4f0;margin-top:14px}
+.offer .inc{list-style:none;padding:0;margin:20px auto 26px;max-width:470px;text-align:left}
+.offer .inc li{padding:7px 0 7px 36px;position:relative}
+.offer .inc li:before{content:"✓";position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:900;font-size:14px;display:grid;place-items:center}
+.price{font-size:clamp(50px,10vw,76px);font-weight:900;color:var(--yellow);line-height:1;margin:8px 0 24px;text-shadow:0 0 30px rgba(255,210,63,.35)}
+.price small{display:block;font-size:15px;font-weight:600;color:#b9c4f0;margin-bottom:6px;text-shadow:none}
+.pay{font-size:14px;color:#b9c4f0;margin-top:16px}
+.secure{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.secure span{background:rgba(255,255,255,.08);padding:5px 12px;border-radius:20px;font-size:13px;color:#cfd8ff}
 
-/* GARANTIA */
-.guar{display:flex;gap:22px;align-items:center;background:#fff;border:2px dashed var(--teal);border-radius:20px;padding:28px}
-.guar .seal{flex:0 0 84px;height:84px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.05;font-size:15px}
-.guar .seal b{display:block;font-size:30px}
+/* ---------- GARANTIA ---------- */
+.guar{display:flex;gap:24px;align-items:center;background:#fff;border:2px dashed var(--teal);border-radius:22px;padding:30px}
+.guar .seal{flex:0 0 92px;height:92px;border-radius:50%;background:linear-gradient(135deg,var(--teal),#0e8f84);color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.05;font-size:15px;animation:wob 4s ease-in-out infinite}
+.guar .seal b{display:block;font-size:34px}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.05)}}
 
-/* FAQ */
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
-details summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none;position:relative;padding-right:28px}
+/* ---------- FAQ ---------- */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px;transition:box-shadow .2s,border-color .2s}
+details:hover{box-shadow:0 8px 22px rgba(15,22,48,.09)}
+details[open]{border-color:var(--orange)}
+details summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none;position:relative;padding-right:30px}
 details summary::-webkit-details-marker{display:none}
-details summary:after{content:"+";position:absolute;right:0;top:-2px;font-size:26px;color:var(--orange)}
-details[open] summary:after{content:"–"}
+details summary:after{content:"+";position:absolute;right:0;top:-3px;font-size:28px;color:var(--orange);transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
 details p{margin:12px 0 0;color:var(--muted)}
 
-/* RODAPE */
-footer{background:var(--navy);color:#b9c4f0;padding:40px 0 110px;font-size:14px}
+/* ---------- RODAPE / BARRA ---------- */
+footer{background:var(--navy);color:#b9c4f0;padding:44px 0 110px;font-size:14px}
 footer p{margin:0 0 10px;max-width:760px}
-
-/* BARRA FIXA MOBILE */
 .sticky{display:none}
 
+/* ---------- REVELAR AO ROLAR ---------- */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
 @media (max-width:820px){
-  section{padding:52px 0}
+  section{padding:54px 0}
+  .hero{padding:40px 0 70px}
   .hero .wrap{grid-template-columns:1fr}
-  .cover{max-width:240px;order:-1;transform:rotate(2deg)}
-  .g3,.g2,.parts,.yn{grid-template-columns:1fr}
+  .cover-wrap{max-width:230px;order:-1}
+  .cube.a,.cube.d{display:none}
+  .cube.b{left:8%;top:6%}
+  .cube.e{right:8%;top:30%}
+  .g3,.parts,.yn,.demo{grid-template-columns:1fr}
+  .stats,.steps{grid-template-columns:repeat(2,1fr)}
+  .steps{gap:34px 14px}
   .prev{grid-template-columns:repeat(2,1fr)}
   .guar{flex-direction:column;text-align:center}
   .btn{display:block}
-  .sticky{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;z-index:50;box-shadow:0 -6px 20px rgba(15,22,48,.12)}
-  .sticky .btn{padding:14px;font-size:17px;box-shadow:none}
+  .ticker{font-size:15px}
+  .chips{gap:8px}
+  .chip{padding:7px 12px;font-size:14px}
+  .sticky{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;z-index:50;box-shadow:0 -6px 20px rgba(15,22,48,.14);transform:translateY(110%);transition:transform .4s}
+  .sticky.show{transform:none}
+  .sticky .btn{padding:14px;font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .msg{display:block}
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
@@ -126,6 +232,7 @@ footer p{margin:0 0 10px;max-width:760px}
 
 <!-- ============ TOPO ============ -->
 <header class="hero">
+  <i class="cube a"></i><i class="cube b"></i><i class="cube c"></i><i class="cube d"></i><i class="cube e"></i>
   <div class="wrap">
     <div>
       <span class="tag">Guia prático para iniciantes</span>
@@ -137,29 +244,84 @@ footer p{margin:0 0 10px;max-width:760px}
         <li>Missões e desafios criados pelo Claude</li>
         <li>Scripts prontos para adaptar ao seu jogo</li>
       </ul>
-      <a class="btn cta" href="#oferta">Quero o guia →</a>
-      <p class="note">Ebook em PDF · Acesso imediato após a compra</p>
+      <a class="btn" href="#oferta" data-anchor>Quero o guia →</a>
+      <div class="badges"><span>📘 Ebook em PDF</span><span>⚡ Acesso imediato</span><span>🛡️ Garantia de 7 dias</span></div>
     </div>
-    <img class="cover" src="capa.png" alt="Capa do ebook Crie Jogos no Roblox com Claude" width="340" height="481">
+    <div class="cover-wrap"><img class="cover" src="capa.png" alt="Capa do ebook Crie Jogos no Roblox com Claude" width="340" height="481"></div>
   </div>
 </header>
 
-<!-- ============ IDEIA ============ -->
-<section>
+<!-- ============ FAIXA ============ -->
+<div class="tickwrap"><div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>Detetive em uma mansão</span><i>✦</i><span>Loja de cupcakes</span><i>✦</i><span>Escola de magia</span><i>✦</i><span>Corrida de animais</span><i>✦</i><span>Hotel assombrado</span><i>✦</i><span>Nave espacial</span><i>✦</i><span>Torre de enigmas</span><i>✦</i><span>Fazenda</span><i>✦</i><span>Viagem no tempo</span><i>✦</i><span>Zoológico</span><i>✦</i>
+    <span>Detetive em uma mansão</span><i>✦</i><span>Loja de cupcakes</span><i>✦</i><span>Escola de magia</span><i>✦</i><span>Corrida de animais</span><i>✦</i><span>Hotel assombrado</span><i>✦</i><span>Nave espacial</span><i>✦</i><span>Torre de enigmas</span><i>✦</i><span>Fazenda</span><i>✦</i><span>Viagem no tempo</span><i>✦</i><span>Zoológico</span><i>✦</i>
+  </div>
+</div></div>
+
+<!-- ============ IDEIA + NUMEROS ============ -->
+<section style="padding-top:90px">
   <div class="wrap center">
-    <h2>Você tem uma ideia de jogo. O que falta é saber por onde começar.</h2>
-    <p class="lead">Muita gente quer criar no Roblox, mas trava no código, nos erros ou na hora de transformar a ideia em algo que funciona. Este guia mostra o caminho, um passo de cada vez, usando o Claude como seu parceiro.</p>
+    <div class="rv"><span class="kicker">Sua ideia, seu jogo</span>
+    <h2>Você tem uma ideia de jogo. <span class="hl">O que falta é saber por onde começar.</span></h2>
+    <p class="lead">Muita gente quer criar no Roblox, mas trava no código, nos erros ou na hora de transformar a ideia em algo que funciona. Este guia mostra o caminho, um passo de cada vez, usando o Claude como seu parceiro.</p></div>
+    <div class="stats" style="margin-top:40px">
+      <div class="stat rv" style="--d:.0s"><b data-count="15">0</b><span>capítulos com exercícios</span></div>
+      <div class="stat rv" style="--d:.1s"><b data-count="51">0</b><span>páginas em PDF</span></div>
+      <div class="stat rv" style="--d:.2s"><b data-count="20">0</b><span>sementes de jogo</span></div>
+      <div class="stat rv" style="--d:.3s"><b data-count="15">0</b><span>prompts prontos</span></div>
+    </div>
   </div>
 </section>
 
 <!-- ============ DIFERENCIAIS ============ -->
 <section class="alt">
   <div class="wrap">
-    <h2 class="center">Por que este guia é diferente</h2>
+    <h2 class="center rv">Por que este guia é diferente</h2>
     <div class="grid g3" style="margin-top:34px">
-      <div class="card"><div class="ic">🎮</div><h3>Sem tema fixo</h3><p>Você não copia um jogo pronto. Aprende peças que servem para corrida, terror, simulador, aventura ou qualquer ideia sua.</p></div>
-      <div class="card"><div class="ic">🤖</div><h3>O Claude de dois jeitos</h3><p>Como ajudante para escrever e corrigir código, e dentro do jogo, em NPCs que conversam e missões criadas na hora.</p></div>
-      <div class="card"><div class="ic">🔒</div><h3>Feito com cuidado</h3><p>Mostra como guardar a chave com segurança, limitar abuso e controlar o custo da IA, o que muitos tutoriais deixam de fora.</p></div>
+      <div class="card rv" style="--d:.0s"><div class="ic">🎮</div><h3>Sem tema fixo</h3><p>Você não copia um jogo pronto. Aprende peças que servem para corrida, terror, simulador, aventura ou qualquer ideia sua.</p></div>
+      <div class="card rv" style="--d:.12s"><div class="ic">🤖</div><h3>O Claude de dois jeitos</h3><p>Como ajudante para escrever e corrigir código, e dentro do jogo, em NPCs que conversam e missões criadas na hora.</p></div>
+      <div class="card rv" style="--d:.24s"><div class="ic">🔒</div><h3>Feito com cuidado</h3><p>Mostra como guardar a chave com segurança, limitar abuso e controlar o custo da IA, o que muitos tutoriais deixam de fora.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAMINHO ============ -->
+<section>
+  <div class="wrap center">
+    <div class="rv"><span class="kicker">O caminho</span><h2>Do zero ao jogo publicado em 4 etapas</h2></div>
+    <div class="steps">
+      <div class="step rv" style="--d:.0s"><div class="e">💡</div><h3>Planeje</h3><p>Transforme sua ideia em um plano simples, com a ajuda do Claude.</p></div>
+      <div class="step rv" style="--d:.1s"><div class="e">🧱</div><h3>Construa</h3><p>Mapa, moedas, itens, menus e salvamento de progresso.</p></div>
+      <div class="step rv" style="--d:.2s"><div class="e">✨</div><h3>Dê vida</h3><p>NPCs que conversam e missões criadas pela IA.</p></div>
+      <div class="step rv" style="--d:.3s"><div class="e">🚀</div><h3>Publique</h3><p>Teste com amigos, publique e melhore aos poucos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMO NPC ============ -->
+<section class="alt">
+  <div class="wrap demo">
+    <div class="rv">
+      <span class="kicker">Veja o que você aprende a criar</span>
+      <h2>Personagens que <span class="hl">conversam de verdade</span></h2>
+      <p class="lead" style="font-size:18px">Dê personalidade a um NPC e deixe o Claude responder ao que o jogador escrever. Um guardião, um vendedor, um detetive, uma criatura misteriosa: você escolhe.</p>
+      <ul>
+        <li>Respostas sempre no estilo do personagem</li>
+        <li>Proteções de custo e de abuso</li>
+        <li>Texto filtrado, como o Roblox exige</li>
+      </ul>
+      <p class="note">Exemplo ilustrativo, criado para mostrar a ideia.</p>
+    </div>
+    <div class="phone rv" style="--d:.15s">
+      <div class="bar"><div class="av">🧙</div><div>Bento, o guardião<small>NPC com IA · exemplo</small></div></div>
+      <div class="chat" id="chat" aria-live="polite">
+        <div class="msg me">Oi! Onde eu acho a chave da ponte?</div>
+        <div class="msg npc">Ora, ora, um aventureiro! A chave dorme perto da cachoeira. Mas cuidado com o eco.</div>
+        <div class="msg me">Que eco?</div>
+        <div class="msg npc">Aquele que repete tudo o que você diz... até os seus segredos. 🤫</div>
+        <div class="typing" id="typing"><i></i><i></i><i></i></div>
+      </div>
     </div>
   </div>
 </section>
@@ -167,13 +329,13 @@ footer p{margin:0 0 10px;max-width:760px}
 <!-- ============ CONTEUDO ============ -->
 <section>
   <div class="wrap">
-    <h2 class="center">O que você vai encontrar dentro</h2>
-    <p class="lead center">15 capítulos, em linguagem simples, cada um com exercício para você aplicar ao seu jogo.</p>
-    <div class="parts" style="margin-top:34px">
-      <div class="part"><h3>Preparação</h3><ul><li>Como o Roblox funciona (Studio, Lua, servidor e cliente)</li><li>Como pedir código ao Claude</li><li>Da ideia ao plano de construção</li></ul></div>
-      <div class="part"><h3>Construindo o jogo</h3><ul><li>Mapa e personagem</li><li>Moedas, itens e desbloqueios</li><li>Salvar o progresso</li><li>Menus e interface</li><li>Testar e corrigir erros com o Claude</li></ul></div>
-      <div class="part"><h3>Claude dentro do jogo</h3><ul><li>Chave de API com segurança</li><li>Um NPC que conversa</li><li>Conteúdo criado pelo Claude</li><li>Proteções: abuso, custo e segurança</li></ul></div>
-      <div class="part"><h3>Publicar e crescer</h3><ul><li>Como publicar seu jogo</li><li>Formas de monetizar, com os pés no chão</li><li>Mapa de ideias: 20 sementes de jogo</li><li>15 prompts prontos e glossário</li></ul></div>
+    <div class="center rv"><h2>O que você vai encontrar dentro</h2>
+    <p class="lead">15 capítulos, em linguagem simples, cada um com exercício para você aplicar ao seu jogo.</p></div>
+    <div class="parts">
+      <div class="part rv"><h3>🧭 Preparação</h3><ul><li>Como o Roblox funciona (Studio, Lua, servidor e cliente)</li><li>Como pedir código ao Claude</li><li>Da ideia ao plano de construção</li></ul></div>
+      <div class="part rv" style="--d:.1s"><h3>🧱 Construindo o jogo</h3><ul><li>Mapa e personagem</li><li>Moedas, itens e desbloqueios</li><li>Salvar o progresso</li><li>Menus e interface</li><li>Testar e corrigir erros com o Claude</li></ul></div>
+      <div class="part rv"><h3>🤖 Claude dentro do jogo</h3><ul><li>Chave de API com segurança</li><li>Um NPC que conversa</li><li>Conteúdo criado pelo Claude</li><li>Proteções: abuso, custo e segurança</li></ul></div>
+      <div class="part rv" style="--d:.1s"><h3>🚀 Publicar e crescer</h3><ul><li>Como publicar seu jogo</li><li>Formas de monetizar, com os pés no chão</li><li>Mapa de ideias: 20 sementes de jogo</li><li>15 prompts prontos e glossário</li></ul></div>
     </div>
   </div>
 </section>
@@ -181,24 +343,40 @@ footer p{margin:0 0 10px;max-width:760px}
 <!-- ============ PREVIAS ============ -->
 <section class="alt">
   <div class="wrap">
-    <h2 class="center">Dê uma olhada por dentro</h2>
-    <p class="lead center">Explicações claras, código completo e dicas em cada página.</p>
-    <div class="prev" style="margin-top:34px">
-      <figure><img src="previa-11.jpg" alt="Página do capítulo Da ideia ao plano" loading="lazy"><figcaption>Da ideia ao plano</figcaption></figure>
-      <figure><img src="previa-15.jpg" alt="Página do capítulo Moedas, itens e desbloqueios" loading="lazy"><figcaption>Moedas e itens</figcaption></figure>
-      <figure><img src="previa-29.jpg" alt="Página do capítulo Um NPC que conversa" loading="lazy"><figcaption>NPC que conversa</figcaption></figure>
-      <figure><img src="previa-46.jpg" alt="Página do capítulo Mapa de ideias" loading="lazy"><figcaption>20 sementes de jogo</figcaption></figure>
+    <div class="center rv"><h2>Dê uma olhada por dentro</h2>
+    <p class="lead">Explicações claras, código completo e dicas em cada página.</p></div>
+    <div class="prev">
+      <figure class="rv" style="--d:0s"><img src="previa-11.jpg" alt="Página do capítulo Da ideia ao plano" loading="lazy"><figcaption>Da ideia ao plano</figcaption></figure>
+      <figure class="rv" style="--d:.1s"><img src="previa-15.jpg" alt="Página do capítulo Moedas, itens e desbloqueios" loading="lazy"><figcaption>Moedas e itens</figcaption></figure>
+      <figure class="rv" style="--d:.2s"><img src="previa-29.jpg" alt="Página do capítulo Um NPC que conversa" loading="lazy"><figcaption>NPC que conversa</figcaption></figure>
+      <figure class="rv" style="--d:.3s"><img src="previa-46.jpg" alt="Página do capítulo Mapa de ideias" loading="lazy"><figcaption>20 sementes de jogo</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IDEIAS ============ -->
+<section>
+  <div class="wrap center">
+    <div class="rv"><span class="kicker">O único limite é a sua criatividade</span>
+    <h2>Que jogo você vai criar?</h2>
+    <p class="lead">O guia traz 20 sementes de jogo para você se inspirar. Algumas delas:</p></div>
+    <div class="chips rv">
+      <span class="chip">🕵️ Detetive em uma mansão</span><span class="chip">🧁 Loja de cupcakes</span><span class="chip">🪄 Escola de magia</span><span class="chip">🚀 Nave com tripulação</span>
+      <span class="chip">🐢 Corrida de animais</span><span class="chip">🏝️ Sobrevivência na ilha</span><span class="chip">🏛️ Museu vivo</span><span class="chip">🌾 Fazenda</span>
+      <span class="chip">🧪 Fuga de laboratório</span><span class="chip">🌍 Aula de idiomas jogando</span><span class="chip">🎤 Batalha de bardos</span><span class="chip">🧩 Torre de enigmas</span>
+      <span class="chip">👻 Hotel assombrado</span><span class="chip">🛒 Mercado medieval</span><span class="chip">🦁 Zoológico</span><span class="chip">📺 Programa de TV</span>
+      <span class="chip">⏳ Viagem no tempo</span><span class="chip">⚽ Treino de esporte</span><span class="chip">✨ …e a sua ideia</span>
     </div>
   </div>
 </section>
 
 <!-- ============ PARA QUEM ============ -->
-<section>
+<section class="alt">
   <div class="wrap">
-    <h2 class="center">Para quem é este guia</h2>
-    <div class="yn" style="margin-top:34px">
-      <div class="box yes">
-        <h3>É para você se…</h3>
+    <h2 class="center rv">Para quem é este guia</h2>
+    <div class="yn">
+      <div class="box yes rv">
+        <h3>✅ É para você se…</h3>
         <ul>
           <li>quer criar um jogo no Roblox e está começando</li>
           <li>já joga Roblox e quer passar para o lado de quem cria</li>
@@ -206,8 +384,8 @@ footer p{margin:0 0 10px;max-width:760px}
           <li>prefere explicações simples, passo a passo</li>
         </ul>
       </div>
-      <div class="box no">
-        <h3>Não é para você se…</h3>
+      <div class="box no rv" style="--d:.12s">
+        <h3>⚠️ Não é para você se…</h3>
         <ul>
           <li>procura garantia de ganhos. O guia ensina uma habilidade e não promete resultado financeiro</li>
           <li>quer um jogo pronto, sem fazer nada</li>
@@ -219,29 +397,32 @@ footer p{margin:0 0 10px;max-width:760px}
 </section>
 
 <!-- ============ OFERTA ============ -->
-<section class="alt" id="oferta">
+<section id="oferta">
   <div class="wrap">
-    <div class="offer">
-      <span class="tag">Acesso imediato</span>
-      <h2 style="margin-top:16px">Crie Jogos no Roblox com Claude</h2>
-      <ul class="inc">
-        <li>Ebook completo em PDF (51 páginas)</li>
-        <li>15 capítulos com exercícios</li>
-        <li>Scripts prontos para adaptar</li>
-        <li>20 sementes de jogo</li>
-        <li>15 prompts prontos para usar com o Claude</li>
-      </ul>
-      <div class="price"><small>Pagamento único</small><span class="preco">R$ 14,99</span></div>
-      <a class="btn cta" href="#">Quero o guia agora →</a>
-      <p class="pay">Pagamento seguro pela Kiwify · Pix, cartão ou boleto</p>
+    <div class="glow rv">
+      <div class="offer">
+        <span class="tag">Acesso imediato</span>
+        <h2 style="margin-top:16px">Crie Jogos no Roblox com Claude</h2>
+        <ul class="inc">
+          <li>Ebook completo em PDF (51 páginas)</li>
+          <li>15 capítulos com exercícios</li>
+          <li>Scripts prontos para adaptar</li>
+          <li>20 sementes de jogo</li>
+          <li>15 prompts prontos para usar com o Claude</li>
+        </ul>
+        <div class="price"><small>Pagamento único</small><span class="preco">R$ 14,99</span></div>
+        <a class="btn cta" href="https://pay.kiwify.com.br/SbBooOv">Quero o guia agora →</a>
+        <p class="pay">Pagamento seguro pela Kiwify · Pix, cartão ou boleto</p>
+        <div class="secure"><span>🔒 Compra segura</span><span>⚡ Entrega imediata</span><span>🛡️ 7 dias de garantia</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ============ GARANTIA ============ -->
-<section>
+<section style="padding-top:10px">
   <div class="wrap">
-    <div class="guar">
+    <div class="guar rv">
       <div class="seal"><span><b>7</b>dias</span></div>
       <div>
         <h3>Garantia de 7 dias</h3>
@@ -254,25 +435,25 @@ footer p{margin:0 0 10px;max-width:760px}
 <!-- ============ FAQ ============ -->
 <section class="alt">
   <div class="wrap" style="max-width:780px">
-    <h2 class="center">Perguntas frequentes</h2>
+    <h2 class="center rv">Perguntas frequentes</h2>
     <div style="margin-top:30px">
-      <details><summary>Preciso saber programar?</summary><p>Não. O guia explica o básico de Lua, a linguagem do Roblox, e ensina a pedir ajuda ao Claude para escrever e corrigir os códigos.</p></details>
-      <details><summary>Preciso pagar pelo Claude?</summary><p>Para o Claude ajudar você a criar, basta usar o Claude normalmente. Para colocar a IA dentro do jogo (NPCs, missões), a Anthropic cobra pelo uso da API. O guia ensina a controlar esse custo. Os valores dependem do uso e podem mudar, então confira no site da Anthropic.</p></details>
-      <details><summary>Funciona para qualquer tipo de jogo?</summary><p>Sim. As peças ensinadas (moedas, salvamento, menus, NPCs, missões) servem para corrida, terror, simulador, aventura e muito mais. Você aplica ao jogo que imaginar.</p></details>
-      <details><summary>Em que formato recebo o guia?</summary><p>É um ebook em PDF, que você pode ler no celular, no tablet ou no computador. O acesso é imediato depois da confirmação do pagamento.</p></details>
-      <details><summary>O guia garante que meu jogo vai ter jogadores ou gerar dinheiro?</summary><p>Não. O guia ensina como criar e publicar. O sucesso de um jogo depende da ideia, do esforço e de muitos outros fatores, e ninguém pode prometer resultado.</p></details>
-      <details><summary>Isso é oficial do Roblox ou da Anthropic?</summary><p>Não. É um material independente, sem ligação com a Roblox Corporation nem com a Anthropic. Roblox e Claude são marcas de seus respectivos donos.</p></details>
-      <details><summary>Os códigos podem mudar com o tempo?</summary><p>Sim. O Roblox e a Anthropic atualizam seus sistemas. O guia indica onde conferir a documentação oficial e, se houver uma nova versão do material, ela será enviada aos compradores.</p></details>
+      <details class="rv"><summary>Preciso saber programar?</summary><p>Não. O guia explica o básico de Lua, a linguagem do Roblox, e ensina a pedir ajuda ao Claude para escrever e corrigir os códigos.</p></details>
+      <details class="rv"><summary>Preciso pagar pelo Claude?</summary><p>Para o Claude ajudar você a criar, basta usar o Claude normalmente. Para colocar a IA dentro do jogo (NPCs, missões), a Anthropic cobra pelo uso da API. O guia ensina a controlar esse custo. Os valores dependem do uso e podem mudar, então confira no site da Anthropic.</p></details>
+      <details class="rv"><summary>Funciona para qualquer tipo de jogo?</summary><p>Sim. As peças ensinadas (moedas, salvamento, menus, NPCs, missões) servem para corrida, terror, simulador, aventura e muito mais. Você aplica ao jogo que imaginar.</p></details>
+      <details class="rv"><summary>Em que formato recebo o guia?</summary><p>É um ebook em PDF, que você pode ler no celular, no tablet ou no computador. O acesso é imediato depois da confirmação do pagamento.</p></details>
+      <details class="rv"><summary>O guia garante que meu jogo vai ter jogadores ou gerar dinheiro?</summary><p>Não. O guia ensina como criar e publicar. O sucesso de um jogo depende da ideia, do esforço e de muitos outros fatores, e ninguém pode prometer resultado.</p></details>
+      <details class="rv"><summary>Isso é oficial do Roblox ou da Anthropic?</summary><p>Não. É um material independente, sem ligação com a Roblox Corporation nem com a Anthropic. Roblox e Claude são marcas de seus respectivos donos.</p></details>
+      <details class="rv"><summary>Os códigos podem mudar com o tempo?</summary><p>Sim. O Roblox e a Anthropic atualizam seus sistemas. O guia indica onde conferir a documentação oficial e, se houver uma nova versão do material, ela será enviada aos compradores.</p></details>
     </div>
   </div>
 </section>
 
 <!-- ============ CTA FINAL ============ -->
 <section>
-  <div class="wrap center">
-    <h2>O próximo jogo do Roblox pode ser o seu.</h2>
+  <div class="wrap center rv">
+    <h2>O próximo jogo do Roblox <span class="hl">pode ser o seu.</span></h2>
     <p class="lead">Comece hoje, com uma ideia pequena e o Claude ao seu lado.</p>
-    <a class="btn cta" href="#">Quero o guia →</a>
+    <a class="btn cta" href="https://pay.kiwify.com.br/SbBooOv">Quero o guia →</a>
   </div>
 </section>
 
@@ -286,7 +467,7 @@ footer p{margin:0 0 10px;max-width:760px}
   </div>
 </footer>
 
-<div class="sticky"><a class="btn cta" href="#">Quero o guia →</a></div>
+<div class="sticky" id="sticky"><a class="btn cta" href="https://pay.kiwify.com.br/SbBooOv">Quero o guia · R$ 14,99 →</a></div>
 
 <script>
 /* ============================================================
@@ -299,16 +480,68 @@ var CONFIG = {
 };
 
 (function () {
-  var temLink = CONFIG.checkoutUrl.indexOf("http") === 0;
-  document.querySelectorAll("a.cta").forEach(function (a) {
-    if (a.getAttribute("href") === "#oferta") return; /* botão do topo rola até a oferta */
-    a.href = temLink ? CONFIG.checkoutUrl : "#oferta";
-  });
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* links, preço e e-mail a partir do CONFIG */
+  document.querySelectorAll("a.cta").forEach(function (a) { a.href = CONFIG.checkoutUrl; });
   document.querySelectorAll(".preco").forEach(function (e) { e.textContent = CONFIG.preco; });
-  document.querySelectorAll("a.mail").forEach(function (e) {
-    e.href = "mailto:" + CONFIG.email; e.textContent = CONFIG.email;
-  });
+  document.querySelectorAll("a.mail").forEach(function (e) { e.href = "mailto:" + CONFIG.email; e.textContent = CONFIG.email; });
+  var sc = document.querySelector("#sticky .btn"); if (sc) sc.textContent = "Quero o guia · " + CONFIG.preco + " →";
   document.getElementById("ano").textContent = new Date().getFullYear();
+
+  /* revelar ao rolar */
+  var rv = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+    rv.forEach(function (el) { io.observe(el); });
+  } else { rv.forEach(function (el) { el.classList.add("in"); }); }
+
+  /* contador dos números */
+  function count(el) {
+    var alvo = +el.dataset.count, t0 = null;
+    if (reduce) { el.textContent = alvo; return; }
+    function passo(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(passo); }
+    requestAnimationFrame(passo);
+  }
+  var nums = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window) {
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { count(e.target); io2.unobserve(e.target); } });
+    }, { threshold: .6 });
+    nums.forEach(function (n) { io2.observe(n); });
+  } else { nums.forEach(function (n) { n.textContent = n.dataset.count; }); }
+
+  /* conversa animada do NPC */
+  var chat = document.getElementById("chat"), typing = document.getElementById("typing");
+  var msgs = chat ? chat.querySelectorAll(".msg") : [];
+  if (reduce) { msgs.forEach(function (m) { m.classList.add("show"); }); }
+  else if (chat) {
+    var timers = [];
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function rodar() {
+      timers.forEach(clearTimeout); timers = [];
+      msgs.forEach(function (m) { m.classList.remove("show"); });
+      var t = 400;
+      msgs.forEach(function (m) {
+        var npc = m.classList.contains("npc");
+        if (npc) { later(function () { chat.appendChild(typing); typing.classList.add("on"); }, t); t += 1300; }
+        later(function () { typing.classList.remove("on"); m.classList.add("show"); }, t);
+        t += npc ? 1700 : 1100;
+      });
+      later(rodar, t + 3500);
+    }
+    if ("IntersectionObserver" in window) {
+      var io3 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { rodar(); io3.disconnect(); } }, { threshold: .4 });
+      io3.observe(chat);
+    } else { msgs.forEach(function (m) { m.classList.add("show"); }); }
+  }
+
+  /* barra fixa do celular aparece depois do topo */
+  var st = document.getElementById("sticky");
+  function barra() { if (st) st.classList.toggle("show", window.scrollY > 560); }
+  window.addEventListener("scroll", barra, { passive: true }); barra();
 })();
 </script>
 </body>
